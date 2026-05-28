@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Jornada do Tomador de Riscos em TI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. VARIÁVEIS DE CORES E CONFIGURAÇÕES DE TEMA
+           ========================================================================== */
+        :root {
+            --bg-page: #f0f2f5;
+            --bg-container: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            
+            --primary-blue: #2232a5;       /* Azul Banco do Brasil */
+            --light-blue: #00bcd4;         /* Ciano Ditec */
+            --accent-yellow: #fff9c4;      /* Amarelo de destaque suave */
+            --card-pink: #e95470;          /* Rosa de ação do Design System */
+            --card-pink-hover: #d23f5b;
+            --jenga-wood: #d4a373;
+            --jenga-shadow: #b5835a;
+            
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 25px rgba(0,0,0,0.08);
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-dark-mode {
+            --bg-container: #121824;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-yellow: #50ead0;
+            --primary-blue: #5b67c0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 10px;
+            transition: background-color var(--transition-normal);
+        }
+
+        .pilula-wrapper {
+            width: 100%;
+            max-width: 540px;
+            background-color: var(--bg-container);
+            border-radius: 32px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            position: relative;
+            transition: background-color var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .decor-top-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 160px;
+            height: 160px;
+            background: var(--light-blue);
+            border-bottom-left-radius: 100%;
+            z-index: 0;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        .header-strip {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            padding: 12px 24px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            transition: background-color var(--transition-normal);
+        }
+
+        .theme-toggle-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        .theme-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .scroll-body {
+            padding: 35px 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-mark {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            transition: color var(--transition-normal);
+        }
+
+        .section-block {
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            transition: color var(--transition-normal);
+        }
+
+        p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            text-align: justify;
+            transition: color var(--transition-normal);
+        }
+
+        p strong {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .box-highlight {
+            background-color: var(--accent-yellow);
+            padding: 22px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 35px;
+            transition: background-color var(--transition-normal);
+        }
+        .box-highlight h2 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+        .box-highlight p {
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 0.88rem;
+        }
+
+        /* ==========================================================================
+           2. TORRE JENGA DO RISCO
+           ========================================================================== */
+        .jenga-lab {
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 24px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+            border: 1px dashed var(--light-blue);
+        }
+        .card-dark-mode .jenga-lab {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .jenga-lab-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--light-blue);
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        .jenga-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .jenga-container {
+            width: 180px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 5px;
+            position: relative;
+        }
+
+        .jenga-block {
+            height: 26px;
+            background: linear-gradient(90deg, var(--jenga-wood), var(--jenga-shadow));
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a2c11;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform var(--transition-normal);
+        }
+
+        .jenga-block:nth-child(3n) { transform: translateX(8px); }
+        .jenga-block:nth-child(4n) { transform: translateX(-10px); }
+
+        .jenga-block.unstable-risk {
+            background: linear-gradient(90deg, var(--card-pink), var(--card-pink-hover));
+            color: #ffffff;
+            cursor: pointer;
+        }
+        
+        @keyframes wobbleEffect {
+            0% { transform: rotate(0deg); }
+            20% { transform: rotate(0.8deg) translateX(1px); }
+            40% { transform: rotate(-0.6deg) translateX(-1px); }
+            60% { transform: rotate(0.4deg) translateX(0.5px); }
+            80% { transform: rotate(-0.2deg) translateX(-0.5px); }
+            100% { transform: rotate(0deg); }
+        }
+        .jenga-container:hover {
+            animation: wobbleEffect 0.6s ease-in-out infinite alternate;
+        }
+
+        /* ==========================================================================
+           3. REDESIGN COMPATÍVEL COM O DESIGN SYSTEM (CARDS ROSA + SEQUENTIAL CHECKS)
+           ========================================================================== */
+        .reveal-section-title {
+            color: var(--card-pink);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cards-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .process-card {
+            background-color: var(--bg-container);
+            border: 2px solid var(--card-pink);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .process-card-header {
+            background-color: var(--card-pink);
+            color: white;
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-normal);
+        }
+
+        /* Componente de Check Redesenhado para Acessibilidade */
+        .check-badge {
+            width: 22px;
+            height: 22px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: transparent;
+            background-color: transparent;
+            transition: var(--transition-fast);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        /* Animação sutil de pulso indicando que o card é acionável antes do primeiro clique */
+        @keyframes hintPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+        .process-card:not(.checked-done) .check-badge {
+            animation: hintPulse 2s infinite;
+        }
+
+        /* Modificadores de Estado Ativo / Concluído */
+        .process-card.checked-done {
+            border-color: var(--card-pink-hover);
+        }
+
+        .process-card.checked-done .process-card-header {
+            background-color: var(--card-pink-hover);
+        }
+
+        .process-card.checked-done .check-badge {
+            background-color: #ffffff;
+            color: var(--card-pink-hover);
+            border-color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        /* Painel interno expansível */
+        .process-card-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition-normal);
+            background-color: rgba(233, 84, 112, 0.02);
+        }
+        .card-dark-mode .process-card-body {
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        .process-card-body p {
+            padding: 18px 20px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            text-align: left;
+            border-top: 1px solid rgba(233, 84, 112, 0.15);
+        }
+
+        .process-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(233, 84, 112, 0.15);
+        }
+
+        /* ==========================================================================
+           4. CARD DIRECIONADOR DO MANUAL (CTA)
+           ========================================================================== */
+        .cta-manual-card {
+            background: linear-gradient(135deg, var(--primary-blue), #151e65);
+            border-radius: 24px;
+            padding: 30px 20px;
+            text-align: center;
+            color: #ffffff;
+            margin-top: 40px;
+            border: 3px solid var(--accent-yellow);
+            box-shadow: 0 12px 24px rgba(34, 50, 165, 0.2);
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-manual-card h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .cta-manual-card p {
+            font-size: 0.85rem;
+            color: #e0e6ed;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .cta-download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--card-pink);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(233, 84, 112, 0.3);
+            transition: var(--transition-fast);
+        }
+        .cta-download-btn:hover {
+            background-color: var(--card-pink-hover);
+            transform: translateY(-2px);
+        }
+
+        .footer-tag {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pilula-wrapper" id="pilulaCard">
+        <div class="decor-top-right"></div>
+        
+        <div class="header-strip">
+            <span>Gestão de Riscos TI</span>
+            <button class="theme-toggle-btn" id="themeToggle">
+                <span id="themeToggleText">Modo Escuro</span>
+            </button>
+        </div>
+        
+        <div class="scroll-body">
+            <div class="logo-mark">☵</div>
+
+            <div class="section-block">
+                <h2>Objetivo do manual</h2>
+                <p>Este manual foi criado para ajudar você, <strong>gestor de TI</strong>, a entender melhor o seu papel na <strong>gestão de riscos</strong>. Ele mostra como identificar problemas antes que aconteçam e tomar decisões mais seguras para proteger os sistemas, os dados e os resultados da organização.</p>
+            </div>
+
+            <div class="section-block">
+                <h2>E o que é o risco?</h2>
+                <p>Risco é tudo aquilo que pode atrapalhar o alcance de um objetivo. Na área de TI, isso pode ser falha de sistema, erro humano ou problema na infraestrutura. Identificar riscos significa entender o que pode dar errado, por que isso pode acontecer e quais seriam as consequências.</p>
+            </div>
+
+            <!-- LAB DA TORRE JENGA -->
+            <div class="jenga-lab">
+                <div class="jenga-lab-title">O Acoplamento de Riscos</div>
+                <div class="jenga-subtitle">Passe o mouse na estrutura para simular a instabilidade sistêmica</div>
+                <div class="jenga-container">
+                    <div class="jenga-block">Acompanhamento</div>
+                    <div class="jenga-block unstable-risk">Processo Manual</div>
+                    <div class="jenga-block">Infraestrutura</div>
+                    <div class="jenga-block">Monitoria</div>
+                    <div class="jenga-block unstable-risk">Patch Desatualizado</div>
+                    <div class="jenga-block">Segurança</div>
+                    <div class="jenga-block">Governança</div>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <h2>Por que isso é importante?</h2>
+                <p>Porque cada escolha que você toma pode aumentar ou reduzir os riscos do seu processo. Se esses riscos não forem identificados, analisados e tratados, podem gerar impactos para a área e para toda a instituição — como interrupções, falhas de serviço, aumento de custos ou insatisfação dos clientes.</p>
+            </div>
+
+            <div class="section-block">
+                <h2>Modelo de Linhas de Defesa (MRLD)</h2>
+                <p>A gestão de riscos funciona como um trabalho em equipe dividido em três níveis. O <strong>primeiro nível</strong> (onde você, tomador de riscos, atua) cuida diretamente dos riscos no dia a dia. O segundo orienta e acompanha, e o terceiro avalia tudo de forma independente. Esse modelo garante organização, controle e mais segurança na gestão.</p>
+            </div>
+
+            <div class="box-highlight">
+                <h2>E quem é o tomador de riscos?</h2>
+                <p>A gestão de riscos de TI começa com você. Ao compreender e exercer o seu papel, você fortalece as operações e evita impactos negativos.</p>
+            </div>
+
+            <!-- REDESIGN: GRID DE CARDS ROSA DO DESIGN SYSTEM + SEQUENTIAL CHECKS -->
+            <div class="section-block">
+                <div class="reveal-section-title">É importante que você, gestor de processo:</div>
+                
+                <div class="cards-grid">
+                    <!-- Card 1 -->
+                    <div class="process-card" data-index="0">
+                        <div class="process-card-header">
+                            <span>Conheça os riscos do seu processo</span>
+                            <div class="check-badge">✓</div>
+                        </div>
+                        <div class="process-card-body">
+                            <p>Compreenda profundamente como ele funciona, onde estão exatamente mapeados os pontos críticos e as possíveis fragilidades operacionais.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="process-card" data-index="1">
+                        <div class="process-card-header">
+                            <span>Reconheça fragilidades</span>
+                            <div class="check-badge">✓</div>
+                        </div>
+                        <div class="process-card-body">
+                            <p>Identifique de forma proativa situações latentes que possam vir a comprometer os resultados esperados ou metas estabelecidas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="process-card" data-index="2">
+                        <div class="process-card-header">
+                            <span>Analise impactos</span>
+                            <div class="check-badge">✓</div>
+                        </div>
+                        <div class="process-card-body">
+                            <p>Avalie cenários detalhadamente para saber o que de pior pode acontecer caso o risco identificado venha a se concretizar na realidade.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="process-card" data-index="3">
+                        <div class="process-card-header">
+                            <span>Atue preventivamente</span>
+                            <div class="check-badge">✓</div>
+                        </div>
+                        <div class="process-card-body">
+                            <p>Proponha ou implemente ações imediatas e controles estruturados para mitigar as chances ou reduzir severamente o impacto do risco.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="process-card" data-index="4">
+                        <div class="process-card-header">
+                            <span>Acompanhe e revise</span>
+                            <div class="check-badge">✓</div>
+                        </div>
+                        <div class="process-card-body">
+                            <p>Monitore continuamente todos os indicadores de risco e ajuste de forma ágil as réguas de controle sempre que necessário.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD DIRECIONADOR PARA O MANUAL -->
+            <div class="cta-manual-card">
+                <h3>Pronto para mitigar?</h3>
+                <p>Gerir riscos é antecipar problemas, tomar decisões conscientes e proteger os resultados de ponta a ponta.</p>
+                <a href="#" class="cta-download-btn">
+                    <span>Acessar Manual Completo</span>
+                </a>
+            </div>
+
+            <div class="footer-tag">Desempenho & Riscos em TI | Gesti 2 | Ditec</div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Lógica do Switch de Modo Claro e Escuro (Restrito ao Card)
+        const themeToggle = document.getElementById('themeToggle');
+        const themeToggleText = document.getElementById('themeToggleText');
+        const pilulaCard = document.getElementById('pilulaCard');
+
+        themeToggle.addEventListener('click', () => {
+            pilulaCard.classList.toggle('card-dark-mode');
+            themeToggleText.textContent = pilulaCard.classList.contains('card-dark-mode') ? 'Modo Claro' : 'Modo Escuro';
+        });
+
+        // 2. Lógica de Expansão e Ativação dos Checks Sequenciais
+        const processCards = document.querySelectorAll('.process-card');
+
+        processCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const cardBody = card.querySelector('.process-card-body');
+                const isOpened = card.classList.contains('checked-done');
+
+                if (isOpened) {
+                    // Se clicar no cartão aberto, ele fecha e remove o check
+                    card.classList.remove('checked-done');
+                    cardBody.style.maxHeight = null;
+                } else {
+                    // Fecha os cartões anteriores para focar a leitura
+                    processCards.forEach(c => {
+                        c.classList.remove('checked-done');
+                        c.querySelector('.process-card-body').style.maxHeight = null;
+                    });
+
+                    // Ativa o cartão atual e marca o check (✓)
+                    card.classList.add('checked-done');
+                    cardBody.style.maxHeight = cardBody.scrollHeight + "px";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
